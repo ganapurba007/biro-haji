@@ -1,10 +1,11 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X, ArrowRight, Phone } from 'lucide-vue-next'
+import { Menu, X, Phone, MessageCircle } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
+import { buildGeneralWhatsAppMessage } from '@/lib/whatsapp'
 
-const { agency, agencyLink } = useAgency()
+const { agency, agencyLink, whatsappUrl } = useAgency()
 const route = useRoute()
 const isMobileMenuOpen = ref(false)
 const isScrolled = ref(false)
@@ -114,13 +115,15 @@ const isActive = (path) => {
 
         <!-- Right Side CTA (Desktop) -->
         <div class="hidden md:flex items-center gap-4">
-          <RouterLink
-            :to="agencyLink('/kontak')"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
+          <a
+            :href="whatsappUrl(buildGeneralWhatsAppMessage(agency.name))"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
           >
+            <MessageCircle class="w-4 h-4 shrink-0" />
             <span>Konsultasi Gratis</span>
-            <ArrowRight class="w-4 h-4" />
-          </RouterLink>
+          </a>
         </div>
 
         <!-- Mobile Hamburger Button -->
@@ -172,14 +175,16 @@ const isActive = (path) => {
         </div>
 
         <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
-          <RouterLink
-            :to="agencyLink('/kontak')"
+          <a
+            :href="whatsappUrl(buildGeneralWhatsAppMessage(agency.name))"
+            target="_blank"
+            rel="noopener noreferrer"
             @click="closeMobileMenu"
-            class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-center shadow transition-colors"
+            class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center shadow transition-colors"
           >
+            <MessageCircle class="w-4 h-4 shrink-0" />
             <span>Konsultasi Gratis</span>
-            <ArrowRight class="w-4 h-4" />
-          </RouterLink>
+          </a>
 
           <a 
             :href="`tel:${agency.contact.phone.replace(/[^0-9+]/g, '')}`"

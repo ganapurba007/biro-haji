@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { 
   MapPin, 
   Phone, 
@@ -7,53 +7,40 @@ import {
   Clock, 
   PhoneCall, 
   MessageSquare, 
+  MessageCircle,
   HelpCircle,
   ExternalLink,
-  ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  ArrowUpRight
 } from 'lucide-vue-next'
 import companyData from '@/data/company.json'
+import servicesData from '@/data/services.json'
 import PageHeader from '@/components/ui/PageHeader.vue'
-import ContactForm from '@/components/forms/ContactForm.vue'
-import ToastNotification from '@/components/ui/ToastNotification.vue'
+import KemenagBadge from '@/components/ui/KemenagBadge.vue'
 import { useAgency } from '@/composables/useAgency'
+import { buildGeneralWhatsAppMessage, buildServiceWhatsAppMessage } from '@/lib/whatsapp'
 
-const { activeAgency } = useAgency()
-
-const toast = ref({
-  show: false,
-  type: 'success',
-  title: '',
-  message: ''
-})
+const { activeAgency, whatsappUrl } = useAgency()
 
 const agencyName = computed(() => activeAgency.value?.name || companyData.name)
-const contactPhone = computed(() => activeAgency.value?.phone || companyData.contact.phone)
-const contactWhatsapp = computed(() => activeAgency.value?.whatsapp || companyData.contact.whatsapp)
-const contactEmail = computed(() => activeAgency.value?.email || companyData.contact.email)
-const contactAddress = computed(() => activeAgency.value?.address || companyData.contact.address)
+const contactPhone = computed(() => activeAgency.value?.contact?.phone || companyData.contact.phone)
+const contactWhatsapp = computed(() => activeAgency.value?.contact?.whatsapp || companyData.contact.whatsapp)
+const contactEmail = computed(() => activeAgency.value?.contact?.email || companyData.contact.email)
+const contactAddress = computed(() => activeAgency.value?.contact?.address || companyData.contact.address)
 
-const handleSuccess = ({ title, message }) => {
-  toast.value = {
-    show: true,
-    type: 'success',
-    title,
-    message
-  }
-}
+const generalWaUrl = computed(() =>
+  whatsappUrl(buildGeneralWhatsAppMessage(agencyName.value))
+)
 
-const handleError = ({ title, message }) => {
-  toast.value = {
-    show: true,
-    type: 'error',
-    title,
-    message
-  }
-}
+const getServiceWaUrl = (service) =>
+  whatsappUrl(buildServiceWhatsAppMessage(service, agencyName.value))
 
-const closeToast = () => {
-  toast.value.show = false
-}
+const waSteps = [
+  { step: '01', title: 'Klik Tombol WhatsApp', desc: 'Pilih program ibadah atau paket yang diminati, pesan otomatis terisi.' },
+  { step: '02', title: 'Konsultasi Jadwal & Seat', desc: 'Admin konsultan kami menginformasikan ketersediaan seat & rincian biaya.' },
+  { step: '03', title: 'Kirim Dokumen', desc: 'Cukup kirim foto KTP & Paspor via WhatsApp untuk pengurusan visa & tiket.' },
+  { step: '04', title: 'Manasik & Berangkat', desc: 'Ikuti bimbingan manasik sesuai sunnah hingga keberangkatan ke Tanah Suci.' }
+]
 
 const faqs = [
   {
@@ -129,7 +116,7 @@ const faqs = [
                   </div>
                   <div>
                     <span class="text-xs text-slate-400 font-bold uppercase block">WhatsApp Konsultasi Cepat</span>
-                    <a :href="`https://wa.me/${contactWhatsapp.replace(/[^0-9]/g, '')}`" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 hover:text-emerald-600 transition-colors block mt-0.5">
+                    <a :href="generalWaUrl" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 hover:text-emerald-600 transition-colors block mt-0.5">
                       {{ contactWhatsapp }} (Chat Langsung)
                     </a>
                   </div>
@@ -232,25 +219,91 @@ const faqs = [
 
           </div>
 
-          <!-- Right Column: Contact Form (lg:col-span-7) -->
-          <div class="lg:col-span-7">
-            <ContactForm
-              @submit-success="handleSuccess"
-              @submit-error="handleError"
-            />
+          <!-- Right Column: WhatsApp Direct Registration (lg:col-span-7) -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xl space-y-8">
+              <div class="space-y-4 border-b border-slate-100 pb-6">
+                <KemenagBadge />
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                  Pendaftaran &amp; Konsultasi Resmi via WhatsApp
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Untuk kemudahan dan kecepatan pelayanan calon jamaah, seluruh proses pendaftaran dan konsultasi paket dilakukan langsung melalui WhatsApp resmi konsultan {{ agencyName }} tanpa perlu mengisi formulir panjang.
+                </p>
+              </div>
+
+              <!-- Primary Pre-filled WA CTA -->
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-white space-y-4 shadow-lg">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block">Respon Cepat Konsultan</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">Chat Admin {{ agencyName }}</h3>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                    <MessageCircle class="w-6 h-6 text-emerald-300" />
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                  Pesan WhatsApp sudah disiapkan otomatis. Anda tinggal klik dan kirim untuk mendapatkan brosur PDF, jadwal keberangkatan, dan rincian biaya terbaru.
+                </p>
+                <a
+                  :href="generalWaUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition-all"
+                >
+                  <MessageCircle class="w-5 h-5 shrink-0" />
+                  <span>Daftar / Konsultasi via WhatsApp Sekarang</span>
+                </a>
+              </div>
+
+              <!-- Quick Pre-filled Program Buttons -->
+              <div class="space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Atau Pilih Program Ibadah (Pesan WA Otomatis Terisi):
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <a
+                    v-for="service in servicesData"
+                    :key="service.id"
+                    :href="getServiceWaUrl(service)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/70 transition-all group"
+                  >
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <MessageCircle class="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span class="text-sm font-bold text-slate-800 group-hover:text-emerald-800 truncate">
+                        {{ service.title }}
+                      </span>
+                    </div>
+                    <ArrowUpRight class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0" />
+                  </a>
+                </div>
+              </div>
+
+              <!-- 4-Step WhatsApp Registration Flow -->
+              <div class="space-y-4 pt-2 border-t border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Alur Pendaftaran Mudah via WhatsApp:
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div
+                    v-for="item in waSteps"
+                    :key="item.step"
+                    class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1.5"
+                  >
+                    <span class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">Langkah {{ item.step }}</span>
+                    <h4 class="text-sm font-bold text-slate-900">{{ item.title }}</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">{{ item.desc }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
       </div>
     </section>
-
-    <!-- Floating Toast Notification -->
-    <ToastNotification
-      :show="toast.show"
-      :type="toast.type"
-      :title="toast.title"
-      :message="toast.message"
-      @close="closeToast"
-    />
   </div>
 </template>

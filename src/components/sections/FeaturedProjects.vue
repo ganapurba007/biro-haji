@@ -1,15 +1,19 @@
 <script setup>
 import { RouterLink } from 'vue-router'
-import { MapPin, Calendar, ArrowRight, ExternalLink } from 'lucide-vue-next'
+import { MapPin, Calendar, ArrowRight, ExternalLink, MessageCircle } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
+import { buildPackageWhatsAppMessage } from '@/lib/whatsapp'
 import projectsData from '@/data/projects.json'
 import SectionTitle from '@/components/ui/SectionTitle.vue'
 import BaseBadge from '@/components/ui/BaseBadge.vue'
 
-const { agencyLink } = useAgency()
+const { agency, agencyLink, whatsappUrl } = useAgency()
 
 // Filter 3 paket unggulan (featured: true)
 const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3)
+
+const getPackageWaUrl = (project) =>
+  whatsappUrl(buildPackageWhatsAppMessage(project, agency.value?.name))
 </script>
 
 <template>
@@ -94,15 +98,26 @@ const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3)
           </div>
 
           <!-- Bottom Action Link -->
-          <div class="px-6 pb-6 pt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-semibold text-amber-600">Durasi: {{ project.duration }}</span>
-            <RouterLink
-              :to="agencyLink(`/proyek/${project.slug}`)"
-              class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-900 group-hover:text-amber-600 transition-colors"
+          <div class="px-6 pb-6 pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-600">Durasi: {{ project.duration }}</span>
+              <RouterLink
+                :to="agencyLink(`/proyek/${project.slug}`)"
+                class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-900 group-hover:text-amber-600 transition-colors"
+              >
+                <span>Detail Paket</span>
+                <ExternalLink class="w-3.5 h-3.5" />
+              </RouterLink>
+            </div>
+            <a
+              :href="getPackageWaUrl(project)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
             >
-              <span>Detail Paket</span>
-              <ExternalLink class="w-3.5 h-3.5" />
-            </RouterLink>
+              <MessageCircle class="w-4 h-4 shrink-0" />
+              <span>Daftar via WhatsApp</span>
+            </a>
           </div>
         </article>
       </div>

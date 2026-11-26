@@ -175,6 +175,7 @@ Hal-hal yang berada di luar lingkup fungsional proyek ini:
 ---
 
 ## 9. Amandemen
+- **2026-11-26 (Pendaftaran Langsung via WhatsApp Pre-filled & Badge Kemenag):** Menghapus formulir pendaftaran online (`ContactForm.vue` & `contactSchema.js`) dan mengalihkan seluruh alur pendaftaran/konsultasi paket, layanan, dan kontak ke WhatsApp dengan pesan pre-filled otomatis (`src/lib/whatsapp.js`, `useAgency.whatsappUrl`). Menambahkan komponen `KemenagBadge.vue` pada Hero, TopBar, Detail Paket, dan Halaman Kontak.
 - **2026-10-16 (Dynamic Client Mockup Branding & Whitelabel Subpath):** Menambahkan spesifikasi sistem branding multi-client dinamis berbasis URL subpath (`/:agencySlug` contoh `/surya-biro`) mengacu pada arsitektur `gerayana-rent`. Meliputi registry `src/data/agencies.json`, injeksi CSS variables dinamis (`theme.js`), composable `useAgency.js`, modul resolusi data `agencies.js`, dan rute subpath Vue Router dengan fallback sintesis otomatis.
 - **2026-10-16 (Fase 8 - Rebranding Scope):** Transformasi keseluruhan spesifikasi proyek dari profil perusahaan kontraktor umum menjadi **Demo Biro Umroh dan Haji**. Menyelaraskan seluruh requirement fungsional (FR-1 s/d FR-6), skema data dummy JSON (`SCHEMA.md`), dan panduan perizinan resmi Kemenag RI (5 Pasti Umroh) dengan tetap menjaga kompatibilitas struktur komponen dan suite pengujian yang ada.
 - **2026-10-09 (Fase 0):** Penyesuaian Tech Stack ke **Vue 3 + Tailwind CSS + Vue Router + Pinia + Lucide Vue Next + Zod + Vitest**.

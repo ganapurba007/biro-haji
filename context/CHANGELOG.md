@@ -14,6 +14,20 @@ Format tiap entri:
 **Docs updated:** [PRD §9 / SCHEMA.md / tidak ada perubahan scope]
 -->
 
+## Feature — Pendaftaran Langsung via WhatsApp Pre-filled & Badge Kemenag (2026-11-26)
+**FR terkait:** FR-1.1, FR-1.2, FR-2.1, FR-2.7, FR-2.9, FR-4.2, FR-5.1, FR-5.3, FR-6.1–6.6
+**Yang dikerjakan:**
+- **Pesan WhatsApp Pre-filled untuk Setiap Paket & Layanan:**
+  - Membuat helper [whatsapp.js](file:///d:/Projects/umroh/src/lib/whatsapp.js) (`formatWhatsAppNumber`, `buildWhatsAppUrl`, `buildPackageWhatsAppMessage`, `buildServiceWhatsAppMessage`, `buildGeneralWhatsAppMessage`) dan metode `whatsappUrl()` di [useAgency.js](file:///d:/Projects/umroh/src/composables/useAgency.js)
+  - Menambahkan tombol **Daftar via WhatsApp** dengan pesan pre-filled otomatis pada setiap kartu paket ([ProjectCard.vue](file:///d:/Projects/umroh/src/components/projects/ProjectCard.vue), [FeaturedProjects.vue](file:///d:/Projects/umroh/src/components/sections/FeaturedProjects.vue)), halaman detail paket ([ProjectDetailView.vue](file:///d:/Projects/umroh/src/views/ProjectDetailView.vue)), halaman layanan ([ServicesView.vue](file:///d:/Projects/umroh/src/views/ServicesView.vue)), [Navbar.vue](file:///d:/Projects/umroh/src/components/layout/Navbar.vue), dan [CtaBanner.vue](file:///d:/Projects/umroh/src/components/sections/CtaBanner.vue)
+- **Penghapusan Form Pendaftaran:**
+  - Menghapus `ContactForm.vue`, `contactSchema.js`, serta unit test-nya; mengganti kolom kanan [ContactView.vue](file:///d:/Projects/umroh/src/views/ContactView.vue) dengan kartu pendaftaran & konsultasi langsung via WhatsApp (tombol WA utama, tombol cepat per program ibadah, dan 4 langkah pendaftaran WA)
+- **Penambahan Badge Kemenag RI:**
+  - Membuat komponen [KemenagBadge.vue](file:///d:/Projects/umroh/src/components/ui/KemenagBadge.vue) dan menampilkannya pada [HeroSlider.vue](file:///d:/Projects/umroh/src/components/sections/HeroSlider.vue), [TopBar.vue](file:///d:/Projects/umroh/src/components/layout/TopBar.vue), [ProjectDetailView.vue](file:///d:/Projects/umroh/src/views/ProjectDetailView.vue), dan [ContactView.vue](file:///d:/Projects/umroh/src/views/ContactView.vue)
+**File yang berubah:** `src/lib/whatsapp.js`, `src/components/ui/KemenagBadge.vue`, `src/composables/useAgency.js`, `src/components/projects/ProjectCard.vue`, `src/components/sections/FeaturedProjects.vue`, `src/views/ProjectDetailView.vue`, `src/views/ServicesView.vue`, `src/views/ContactView.vue`, `src/components/layout/TopBar.vue`, `src/components/layout/Navbar.vue`, `src/components/sections/HeroSlider.vue`, `src/components/sections/CtaBanner.vue`, `src/components/__tests__/whatsapp.spec.js`, `src/components/__tests__/KemenagBadge.spec.js`, `src/components/__tests__/ContactView.spec.js`, `src/components/__tests__/ProjectDetailView.spec.js`, `context/PRD.md`, `context/CHANGELOG.md`, `AGENTS.md` (Dihapus: `ContactForm.vue`, `contactSchema.js`, `ContactForm.spec.js`, `contactSchema.spec.js`)
+**Test:** 52 passed / 52 total (23 test files)
+**Docs updated:** PRD.md §9, CHANGELOG.md, AGENTS.md
+
 ## Fix & Asset — Penambahan Logo Tsabita Pratama Tour & Sinkronisasi Path Logo (2026-10-16)
 **FR terkait:** FR-8.1, FR-8.2
 **Yang dikerjakan:**

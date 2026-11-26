@@ -20,7 +20,7 @@ vi.mock('vue-router', () => ({
 }))
 
 describe('ProjectDetailView Page (FR-5.3, FR-5.4)', () => {
-  it('renders project detail correctly for valid slug (FR-5.3)', () => {
+  it('renders project detail, Kemenag badge, and pre-filled WhatsApp link for valid slug (FR-5.3)', () => {
     mockSlug = projectsData[0].slug
     const wrapper = mount(ProjectDetailView)
 
@@ -28,6 +28,10 @@ describe('ProjectDetailView Page (FR-5.3, FR-5.4)', () => {
     expect(wrapper.text()).toContain(projectsData[0].client)
     expect(wrapper.text()).toContain(projectsData[0].location)
     expect(wrapper.text()).toContain(projectsData[0].duration)
+    expect(wrapper.find('[data-testid="kemenag-badge"]').exists()).toBe(true)
+    const waLink = wrapper.find('a[href^="https://wa.me/"]')
+    expect(waLink.exists()).toBe(true)
+    expect(waLink.attributes('href')).toContain(encodeURIComponent(projectsData[0].title))
   })
 
   it('renders 404 message for non-existent slug (FR-5.4)', () => {

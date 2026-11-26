@@ -8,10 +8,10 @@
 **Stack:** Vue 3 (Vite), Tailwind CSS, Vue Router, Pinia, Zod, data dummy JSON lokal (tanpa backend/database), Vitest + @vue/test-utils
 
 ## Status Saat Ini
-- **Fase aktif:** Selesai (Fase 8 — Transformasi Scope Rebranding & Dynamic Client Mockup Subpath Selesai)
-- **Test:** 58 passed / 58 total (23 test files)
-- **Sedang dikerjakan:** Logo Tsabita Pratama Tour & sinkronisasi logo biro selesai, verifikasi browser header & footer sukses, 58/58 unit test lulus
-- **Update terakhir:** 2026-10-16
+- **Fase aktif:** Selesai (Pendaftaran Langsung via WhatsApp Pre-filled & Badge Kemenag)
+- **Test:** 52 passed / 52 total (23 test files)
+- **Sedang dikerjakan:** Penghapusan form pendaftaran, tombol WA pre-filled di seluruh paket & layanan, serta penambahan Badge Kemenag selesai dan terverifikasi
+- **Update terakhir:** 2026-11-26
 
 > Update 3 baris di atas setiap kali fase/task berubah. Jangan biarkan basi.
 

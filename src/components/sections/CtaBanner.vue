@@ -1,9 +1,14 @@
 <script setup>
-import { RouterLink } from 'vue-router'
-import { ArrowRight, PhoneCall, CheckCircle } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { MessageCircle, PhoneCall, CheckCircle } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
+import { buildGeneralWhatsAppMessage } from '@/lib/whatsapp'
 
-const { agency, agencyLink } = useAgency()
+const { agency, whatsappUrl } = useAgency()
+
+const waHref = computed(() =>
+  whatsappUrl(buildGeneralWhatsAppMessage(agency.value?.name))
+)
 </script>
 
 <template>
@@ -43,13 +48,15 @@ const { agency, agencyLink } = useAgency()
 
         <!-- Right Action Buttons -->
         <div class="flex flex-col sm:flex-row lg:flex-col gap-4 w-full sm:w-auto shrink-0">
-          <RouterLink
-            :to="agencyLink('/kontak')"
-            class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base shadow-lg hover:shadow-amber-500/25 hover:-translate-y-0.5 transition-all duration-200 text-center"
+          <a
+            :href="waHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base shadow-lg hover:shadow-emerald-500/25 hover:-translate-y-0.5 transition-all duration-200 text-center"
           >
-            <span>Daftar & Konsultasi Sekarang</span>
-            <ArrowRight class="w-5 h-5" />
-          </RouterLink>
+            <MessageCircle class="w-5 h-5 shrink-0" />
+            <span>Daftar &amp; Konsultasi via WhatsApp</span>
+          </a>
 
           <a
             :href="`tel:${agency.contact.phone.replace(/[^0-9+]/g, '')}`"

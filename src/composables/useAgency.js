@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { getAgencyBySlug, getRegisteredAgencies } from '../lib/agencies'
+import { buildWhatsAppUrl } from '../lib/whatsapp'
 import {
   generateColorShades,
   shadesToCssVariables,
@@ -64,6 +65,17 @@ export function useAgency() {
     return queryPart ? `${baseWithSlug}?${queryPart}` : baseWithSlug
   }
 
+  /**
+   * Build a pre-filled WhatsApp URL using the active agency's WhatsApp number.
+   *
+   * @param {string} [message='']
+   * @returns {string}
+   */
+  function whatsappUrl(message = '') {
+    const number = agency.value?.contact?.whatsapp || agency.value?.contact?.phone || ''
+    return buildWhatsAppUrl(number, message)
+  }
+
   return {
     currentSlug,
     agency,
@@ -71,6 +83,7 @@ export function useAgency() {
     availableAgencies,
     isDefaultAgency,
     setAgency,
-    agencyLink
+    agencyLink,
+    whatsappUrl
   }
 }

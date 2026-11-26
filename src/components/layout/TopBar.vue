@@ -1,5 +1,5 @@
 <script setup>
-import { Phone, Mail, Clock } from 'lucide-vue-next'
+import { Phone, Mail, Clock, ShieldCheck } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
 
 const { agency } = useAgency()
@@ -26,14 +26,15 @@ const { agency } = useAgency()
         </a>
       </div>
 
-      <!-- Right side: Working Hours & Toll Free -->
-      <div class="flex items-center space-x-6">
+      <!-- Right side: Working Hours & Kemenag Badge -->
+      <div class="flex items-center space-x-5">
         <div class="flex items-center gap-2 text-emerald-200/80">
           <Clock class="w-3.5 h-3.5 text-amber-400" />
           <span>{{ agency.workingHours }}</span>
         </div>
-        <div v-if="agency.contact.tollFree" class="bg-emerald-900/80 px-2.5 py-0.5 rounded text-amber-300 font-semibold border border-amber-400/30 shadow-sm">
-          Hotline: {{ agency.contact.tollFree }}
+        <div class="inline-flex items-center gap-1.5 bg-emerald-900/80 px-2.5 py-0.5 rounded text-amber-300 font-semibold border border-amber-400/30 shadow-sm">
+          <ShieldCheck class="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span>Izin Resmi Kemenag RI (PPIU &amp; PIHK)</span>
         </div>
       </div>
     </div>

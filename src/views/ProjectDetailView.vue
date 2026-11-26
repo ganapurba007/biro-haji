@@ -13,16 +13,19 @@ import {
   Share2, 
   CheckCircle2,
   AlertCircle,
-  ExternalLink
+  ExternalLink,
+  MessageCircle
 } from 'lucide-vue-next'
 import projectsData from '@/data/projects.json'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import ProjectCard from '@/components/projects/ProjectCard.vue'
 import BaseBadge from '@/components/ui/BaseBadge.vue'
+import KemenagBadge from '@/components/ui/KemenagBadge.vue'
 import CtaBanner from '@/components/sections/CtaBanner.vue'
 import { useAgency } from '@/composables/useAgency'
+import { buildPackageWhatsAppMessage } from '@/lib/whatsapp'
 
-const { agencyLink } = useAgency()
+const { agency, agencyLink, whatsappUrl } = useAgency()
 const route = useRoute()
 const activeImageIndex = ref(0)
 const isCopied = ref(false)
@@ -51,6 +54,10 @@ const relatedProjects = computed(() => {
     )
     .slice(0, 3)
 })
+
+const packageWaUrl = computed(() =>
+  whatsappUrl(buildPackageWhatsAppMessage(project.value, agency.value?.name))
+)
 
 const copyShareLink = async () => {
   try {
@@ -238,15 +245,18 @@ const copyShareLink = async () => {
                   </li>
                 </ul>
 
-                <!-- CTA Button -->
-                <div class="pt-2">
-                  <RouterLink
-                    :to="agencyLink('/kontak')"
-                    class="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow hover:shadow-md transition-all text-center"
+                <!-- Badge Kemenag & CTA WhatsApp Pre-filled -->
+                <div class="pt-2 space-y-3">
+                  <KemenagBadge class="w-full justify-center" />
+                  <a
+                    :href="packageWaUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow hover:shadow-md transition-all text-center"
                   >
-                    <span>Daftar / Konsultasi Paket Ini</span>
-                    <ArrowRight class="w-4 h-4" />
-                  </RouterLink>
+                    <MessageCircle class="w-4 h-4 shrink-0" />
+                    <span>Daftar Paket Ini via WhatsApp</span>
+                  </a>
                 </div>
               </div>
             </div>

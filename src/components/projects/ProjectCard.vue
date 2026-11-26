@@ -1,17 +1,23 @@
 <script setup>
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { MapPin, Calendar, Clock, ArrowRight } from 'lucide-vue-next'
+import { MapPin, Calendar, Clock, ArrowRight, MessageCircle } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
+import { buildPackageWhatsAppMessage } from '@/lib/whatsapp'
 import BaseBadge from '@/components/ui/BaseBadge.vue'
 
-defineProps({
+const props = defineProps({
   project: {
     type: Object,
     required: true
   }
 })
 
-const { agencyLink } = useAgency()
+const { agency, agencyLink, whatsappUrl } = useAgency()
+
+const waHref = computed(() =>
+  whatsappUrl(buildPackageWhatsAppMessage(props.project, agency.value?.name))
+)
 
 const getCategoryVariant = (category) => {
   switch (category.toLowerCase()) {
@@ -87,19 +93,31 @@ const getCategoryVariant = (category) => {
     </div>
 
     <!-- Bottom Actions -->
-    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
-      <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <Clock class="w-3.5 h-3.5 text-amber-500" />
-        <span>{{ project.duration }}</span>
+    <div class="px-6 pb-6 pt-3 border-t border-slate-100 bg-slate-50/50 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+          <Clock class="w-3.5 h-3.5 text-amber-500" />
+          <span>{{ project.duration }}</span>
+        </div>
+
+        <RouterLink
+          :to="agencyLink(`/proyek/${project.slug}`)"
+          class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-900 group-hover:text-amber-600 transition-colors"
+        >
+          <span>Lihat Detail</span>
+          <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+        </RouterLink>
       </div>
 
-      <RouterLink
-        :to="agencyLink(`/proyek/${project.slug}`)"
-        class="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-900 group-hover:text-amber-600 transition-colors"
+      <a
+        :href="waHref"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
       >
-        <span>Lihat Detail</span>
-        <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-      </RouterLink>
+        <MessageCircle class="w-4 h-4 shrink-0" />
+        <span>Daftar via WhatsApp</span>
+      </a>
     </div>
   </article>
 </template>

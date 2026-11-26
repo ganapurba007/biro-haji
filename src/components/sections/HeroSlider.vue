@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
+import KemenagBadge from '@/components/ui/KemenagBadge.vue'
 import homeData from '@/data/home.json'
 
 const { agency, agencyLink } = useAgency()
@@ -89,6 +90,9 @@ onUnmounted(() => {
       <!-- Slide Content -->
       <div class="relative max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center pb-24 sm:pb-32 lg:pb-36">
         <div class="max-w-3xl space-y-6">
+          <!-- Badge Kemenag -->
+          <KemenagBadge variant="gold" />
+
           <!-- Headline -->
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-md">
             {{ slide.headline }}

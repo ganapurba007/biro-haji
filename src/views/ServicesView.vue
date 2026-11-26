@@ -8,7 +8,8 @@ import {
   ClipboardCheck, 
   CheckCircle2, 
   ArrowRight,
-  ShieldCheck
+  ShieldCheck,
+  MessageCircle
 } from 'lucide-vue-next'
 import servicesData from '@/data/services.json'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -16,9 +17,13 @@ import WorkProcessSection from '@/components/sections/WorkProcessSection.vue'
 import CtaBanner from '@/components/sections/CtaBanner.vue'
 import SectionTitle from '@/components/ui/SectionTitle.vue'
 import { useAgency } from '@/composables/useAgency'
+import { buildServiceWhatsAppMessage } from '@/lib/whatsapp'
 
-const { agencyLink } = useAgency()
+const { agency, whatsappUrl } = useAgency()
 const services = servicesData
+
+const getServiceWaUrl = (service) =>
+  whatsappUrl(buildServiceWhatsAppMessage(service, agency.value?.name))
 
 const getServiceIcon = (iconName) => {
   switch (iconName) {
@@ -120,13 +125,15 @@ const getServiceIcon = (iconName) => {
 
               <!-- Action Link -->
               <div class="pt-4">
-                <RouterLink
-                  :to="agencyLink('/kontak')"
-                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow hover:shadow-md transition-all"
+                <a
+                  :href="getServiceWaUrl(service)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow hover:shadow-md transition-all"
                 >
+                  <MessageCircle class="w-4 h-4 shrink-0" />
                   <span>Daftar / Konsultasi {{ service.title }}</span>
-                  <ArrowRight class="w-4 h-4" />
-                </RouterLink>
+                </a>
               </div>
             </div>
           </div>
