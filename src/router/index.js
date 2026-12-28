@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAgency } from '../composables/useAgency'
+import { useInternalStore } from '../stores/useInternalStore'
 
 const basePageRoutes = [
   {
@@ -43,6 +44,72 @@ const basePageRoutes = [
     component: () => import('../views/ContactView.vue'),
     title: 'Pendaftaran & Konsultasi Jamaah | Hubungi Kami',
     description: 'Konsultasikan rencana ibadah suci Anda bersama konsultan ibadah berpengalaman kami.'
+  },
+  {
+    path: 'cek-status',
+    nameSuffix: 'cek-status',
+    component: () => import('../views/PublicCekStatusView.vue'),
+    title: 'Cek Status Jamaah | Progres Berkas & Pembayaran',
+    description: 'Cek status keberangkatan, kelengkapan berkas, dan riwayat pembayaran jamaah tanpa login.'
+  }
+]
+
+const internalRoutes = [
+  {
+    path: 'sistem/login',
+    nameSuffix: 'internal-login',
+    component: () => import('../views/internal/InternalLoginView.vue'),
+    title: 'Login Sistem Internal | Portal Manajemen Travel',
+    isInternal: true,
+    requiresAuth: false
+  },
+  {
+    path: 'sistem',
+    nameSuffix: 'internal-dashboard',
+    component: () => import('../views/internal/InternalDashboardView.vue'),
+    title: 'Dashboard Operasional | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
+  },
+  {
+    path: 'sistem/kloter',
+    nameSuffix: 'internal-kloter',
+    component: () => import('../views/internal/InternalKloterView.vue'),
+    title: 'Kloter & Itinerary | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
+  },
+  {
+    path: 'sistem/jamaah',
+    nameSuffix: 'internal-jamaah',
+    component: () => import('../views/internal/InternalJamaahView.vue'),
+    title: 'Data Jamaah Siskopatuh | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
+  },
+  {
+    path: 'sistem/keuangan',
+    nameSuffix: 'internal-keuangan',
+    component: () => import('../views/internal/InternalKeuanganView.vue'),
+    title: 'Keuangan & Invoice | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
+  },
+  {
+    path: 'sistem/perlengkapan',
+    nameSuffix: 'internal-perlengkapan',
+    component: () => import('../views/internal/InternalPerlengkapanView.vue'),
+    title: 'Oleh-Oleh & Perlengkapan | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
+  },
+  {
+    path: 'sistem/request',
+    nameSuffix: 'internal-request',
+    component: () => import('../views/internal/InternalRequestView.vue'),
+    title: 'Request Jamaah | Sistem Internal Travel',
+    isInternal: true,
+    requiresAuth: true
   }
 ]
 
@@ -58,6 +125,18 @@ const routes = [
     }
   })),
 
+  // 1b. Root Internal Routes
+  ...internalRoutes.map((r) => ({
+    path: `/${r.path}`,
+    name: r.nameSuffix,
+    component: r.component,
+    meta: {
+      title: r.title,
+      isInternal: true,
+      requiresAuth: r.requiresAuth
+    }
+  })),
+
   // 2. Dynamic Client Mockup Subpath Routes (e.g. /:agencySlug/...)
   ...basePageRoutes.map((r) => ({
     path: r.path ? `/:agencySlug/${r.path}` : '/:agencySlug',
@@ -66,6 +145,18 @@ const routes = [
     meta: {
       title: r.title,
       description: r.description
+    }
+  })),
+
+  // 2b. Dynamic Tenant Internal Routes (e.g. /:agencySlug/sistem/...)
+  ...internalRoutes.map((r) => ({
+    path: `/:agencySlug/${r.path}`,
+    name: `agency-${r.nameSuffix}`,
+    component: r.component,
+    meta: {
+      title: r.title,
+      isInternal: true,
+      requiresAuth: r.requiresAuth
     }
   })),
 
@@ -107,10 +198,19 @@ router.beforeEach((to, from, next) => {
     slug = to.query.biro || to.query.client || to.query.mockup
   }
 
-  if (slug) {
-    setAgency(slug)
-  } else {
-    setAgency('default-biro')
+  const resolvedSlug = slug || 'default-biro'
+  setAgency(resolvedSlug)
+
+  // Synchronize internal store with active tenant
+  const internalStore = useInternalStore()
+  if (internalStore.activeTenantSlug !== resolvedSlug || !internalStore.state?.kloters?.length) {
+    internalStore.initTenant(resolvedSlug)
+  }
+
+  // Auth guard for internal system routes
+  if (to.meta?.requiresAuth && !internalStore.isAuthenticated) {
+    const loginPath = resolvedSlug === 'default-biro' ? '/sistem/login' : `/${resolvedSlug}/sistem/login`
+    return next(loginPath)
   }
 
   // Update document title and meta description

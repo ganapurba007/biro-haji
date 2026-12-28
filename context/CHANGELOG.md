@@ -14,6 +14,21 @@ Format tiap entri:
 **Docs updated:** [PRD §9 / SCHEMA.md / tidak ada perubahan scope]
 -->
 
+## Feature — Sistem Internal Manajemen Travel Umroh & Haji (Multi-Tenant MVP Demo) (2026-12-28)
+**FR terkait:** Sistem Internal Multi-Tenant, Siskopatuh Export, Keuangan, Cek Status Publik
+**Yang dikerjakan:**
+- **Arsitektur Multi-Tenant & `localStorage` per Tenant:**
+  - Menambahkan [tenants.js](file:///d:/Projects/umroh/src/config/tenants.js) dan memperkaya [agencies.js](file:///d:/Projects/umroh/src/lib/agencies.js) dengan `ppiuNumber`, `pihkNumber`, `invoicePrefix`, dan `bankAccounts` (termasuk preset `/arrofiq` dan `/azzam` serta dukungan slug dinamis)
+  - Membuat Pinia store [useInternalStore.js](file:///d:/Projects/umroh/src/stores/useInternalStore.js) dengan isolasi `localStorage` (`sistem_umroh_{tenant}`), tombol **Reset Data Demo**, serta RBAC untuk 3 peran (Admin Pusat, Staf / CS Kantor, Agen Cabang)
+- **Data Seed Realistis & Export Excel Siskopatuh:**
+  - Membuat [seed.js](file:///d:/Projects/umroh/src/data/seed.js) berisi 3 kloter keberangkatan (varian Quad/Triple/Double + itinerary lengkap), 3 agen cabang, 14 jamaah standar Siskopatuh, 6 item perlengkapan/oleh-oleh, dan 3 request jamaah
+  - Membuat [siskopatuhExport.js](file:///d:/Projects/umroh/src/lib/siskopatuhExport.js) menggunakan `xlsx` (SheetJS) untuk export data jamaah ke `.xlsx`
+- **Modul Internal & Halaman Publik Cek Status:**
+  - Menambahkan [InternalLoginView.vue](file:///d:/Projects/umroh/src/views/internal/InternalLoginView.vue) (1-klik login), [InternalDashboardView.vue](file:///d:/Projects/umroh/src/views/internal/InternalDashboardView.vue), [InternalKloterView.vue](file:///d:/Projects/umroh/src/views/internal/InternalKloterView.vue), [InternalJamaahView.vue](file:///d:/Projects/umroh/src/views/internal/InternalJamaahView.vue), [InternalKeuanganView.vue](file:///d:/Projects/umroh/src/views/internal/InternalKeuanganView.vue), [InternalPerlengkapanView.vue](file:///d:/Projects/umroh/src/views/internal/InternalPerlengkapanView.vue), [InternalRequestView.vue](file:///d:/Projects/umroh/src/views/internal/InternalRequestView.vue), [PrintDocumentModal.vue](file:///d:/Projects/umroh/src/components/internal/PrintDocumentModal.vue), dan [PublicCekStatusView.vue](file:///d:/Projects/umroh/src/views/PublicCekStatusView.vue) (`/{tenant}/cek-status`)
+**File yang berubah:** `package.json`, `src/config/tenants.js`, `src/lib/agencies.js`, `src/data/seed.js`, `src/lib/internalSchemas.js`, `src/lib/formatters.js`, `src/lib/siskopatuhExport.js`, `src/stores/useInternalStore.js`, `src/router/index.js`, `src/App.vue`, `src/assets/main.css`, `src/components/layout/Footer.vue`, `src/components/internal/*`, `src/views/internal/*`, `src/views/PublicCekStatusView.vue`, `src/components/__tests__/internalStore.spec.js`, `src/components/__tests__/siskopatuhExport.spec.js`, `src/components/__tests__/PublicCekStatusView.spec.js`
+**Test:** 60 passed / 60 total (26 test files)
+**Docs updated:** CHANGELOG.md, AGENTS.md
+
 ## Feature — Pendaftaran Langsung via WhatsApp Pre-filled & Badge Kemenag (2026-11-26)
 **FR terkait:** FR-1.1, FR-1.2, FR-2.1, FR-2.7, FR-2.9, FR-4.2, FR-5.1, FR-5.3, FR-6.1–6.6
 **Yang dikerjakan:**

@@ -58,6 +58,24 @@ export function getRegisteredAgencies() {
 }
 
 /**
+ * Generate a clean uppercase invoice prefix from a slug (e.g. "surya-biro" -> "SURYA").
+ *
+ * @param {string} slug
+ * @returns {string}
+ */
+export function buildInvoicePrefix(slug) {
+  if (!slug || typeof slug !== 'string') return 'DEMO'
+  const first = slug.trim().split(/[-_]+/)[0] || 'DEMO'
+  return first.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8) || 'DEMO'
+}
+
+const DEFAULT_BANK_ACCOUNTS = [
+  { bank: 'Bank Syariah Indonesia (BSI)', accountNumber: '7123-4567-8900', accountName: 'PT Amanah Haramain Wisata' },
+  { bank: 'Bank Mandiri', accountNumber: '124-00-0987654-3', accountName: 'PT Amanah Haramain Wisata' },
+  { bank: 'BCA Syariah', accountNumber: '019-2837-465', accountName: 'PT Amanah Haramain Wisata' }
+]
+
+/**
  * Retrieve and construct a complete agency profile by slug.
  * If the slug is not found in agencies.json but is a non-empty string,
  * it dynamically synthesizes a realistic agency profile so ANY input slug works!
@@ -86,6 +104,13 @@ export function getAgencyBySlug(slug) {
     if (registered.vision) merged.vision = registered.vision
     merged.logo = registered.logo || null
     merged.initials = getInitials(merged.name)
+    merged.ppiuNumber = registered.ppiuNumber || 'SK Kemenag RI No. 812/2020'
+    merged.pihkNumber = registered.pihkNumber || 'SK Kemenag RI No. 245/2022'
+    merged.invoicePrefix = registered.invoicePrefix || buildInvoicePrefix(targetSlug)
+    merged.bankAccounts = registered.bankAccounts || DEFAULT_BANK_ACCOUNTS.map(b => ({
+      ...b,
+      accountName: merged.name
+    }))
     merged.colors = {
       brand: registered.colors?.brand || '#047857',
       accent: registered.colors?.accent || '#f59e0b'
@@ -110,6 +135,10 @@ export function getAgencyBySlug(slug) {
       subName: 'Biro Umroh & Haji',
       logo: null,
       initials: 'DB',
+      ppiuNumber: 'SK Kemenag RI No. 812/2020',
+      pihkNumber: 'SK Kemenag RI No. 245/2022',
+      invoicePrefix: 'DEMO',
+      bankAccounts: DEFAULT_BANK_ACCOUNTS,
       isCustom: false,
       colors: {
         brand: '#047857',
@@ -118,19 +147,27 @@ export function getAgencyBySlug(slug) {
     }
   }
 
-  // 3. Dynamic synthesis for arbitrary client mockup slug (e.g. "surya-biro")
+  // 3. Dynamic synthesis for arbitrary client mockup slug (e.g. "surya-biro", "arrofiq", "azzam")
   const title = slugToTitle(cleanSlug)
   const words = title.split(' ')
   const shortName = words[0].toUpperCase()
   const subName = words.slice(1).join(' ') || 'Haramain Travel'
+  const fullName = title.toLowerCase().includes('biro') || title.toLowerCase().includes('travel') || title.toLowerCase().includes('tour') ? title : `${title} Tour & Travel`
 
   return {
     ...merged,
     slug: cleanSlug,
-    name: title.toLowerCase().includes('biro') || title.toLowerCase().includes('travel') || title.toLowerCase().includes('tour') ? title : `${title} Tour & Travel`,
+    name: fullName,
     shortName,
     subName,
     initials: getInitials(title),
+    ppiuNumber: 'SK Kemenag RI No. 812/2020',
+    pihkNumber: 'SK Kemenag RI No. 245/2022',
+    invoicePrefix: buildInvoicePrefix(cleanSlug),
+    bankAccounts: DEFAULT_BANK_ACCOUNTS.map(b => ({
+      ...b,
+      accountName: fullName
+    })),
     isCustom: true,
     tagline: `Penyelenggara Ibadah Haji Khusus & Umroh Amanah — ${title}`,
     about: `${title} adalah biro perjalanan ibadah umroh dan haji khusus resmi terpercaya yang mengutamakan kenyamanan jamaah, kepastian 5 Pasti Umroh, dan bimbingan ibadah sesuai sunnah.`,

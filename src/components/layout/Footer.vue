@@ -23,7 +23,9 @@ const quickLinks = [
   { name: 'Tentang Kami', path: '/tentang' },
   { name: 'Layanan Ibadah', path: '/layanan' },
   { name: 'Katalog Paket', path: '/proyek' },
-  { name: 'Pendaftaran & Kontak', path: '/kontak' }
+  { name: 'Pendaftaran & Kontak', path: '/kontak' },
+  { name: 'Cek Status Jamaah', path: '/cek-status' },
+  { name: 'Portal Internal Travel', path: '/sistem/login' }
 ]
 
 const getSocialIcon = (name) => {

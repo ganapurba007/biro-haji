@@ -8,10 +8,10 @@
 **Stack:** Vue 3 (Vite), Tailwind CSS, Vue Router, Pinia, Zod, data dummy JSON lokal (tanpa backend/database), Vitest + @vue/test-utils
 
 ## Status Saat Ini
-- **Fase aktif:** Selesai (Pendaftaran Langsung via WhatsApp Pre-filled & Badge Kemenag)
-- **Test:** 52 passed / 52 total (23 test files)
-- **Sedang dikerjakan:** Penghapusan form pendaftaran, tombol WA pre-filled di seluruh paket & layanan, serta penambahan Badge Kemenag selesai dan terverifikasi
-- **Update terakhir:** 2026-11-26
+- **Fase aktif:** Selesai (MVP Demo Sistem Internal Manajemen Travel Umroh & Haji Multi-Tenant)
+- **Test:** 60 passed / 60 total (26 test files)
+- **Sedang dikerjakan:** Sistem internal multi-tenant (`/{tenant}/sistem`), export Excel Siskopatuh (`.xlsx`), cetak Invoice/Kuitansi/Itinerary, dan halaman publik `/{tenant}/cek-status` selesai dan terverifikasi
+- **Update terakhir:** 2026-12-28
 
 > Update 3 baris di atas setiap kali fase/task berubah. Jangan biarkan basi.
 
