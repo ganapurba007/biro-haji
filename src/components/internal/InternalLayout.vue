@@ -13,8 +13,7 @@ import {
   ExternalLink,
   SearchCheck,
   Menu,
-  X,
-  ShieldCheck
+  X
 } from 'lucide-vue-next'
 import { useInternalStore } from '@/stores/useInternalStore'
 import { useAgency } from '@/composables/useAgency'
@@ -105,36 +104,22 @@ function handleLogout() {
       <div class="p-5 border-b border-slate-800">
         <div class="flex items-center gap-3">
           <div
-            class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-base text-white shadow-inner shrink-0"
+            class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm text-white shrink-0"
             :style="{ backgroundColor: tenant.colors?.brand || '#047857' }"
           >
             {{ tenant.initials }}
           </div>
           <div class="min-w-0">
             <p class="text-sm font-bold text-white truncate">{{ tenant.name }}</p>
-            <p class="text-xs text-amber-400 font-medium truncate">Sistem Internal Travel</p>
+            <p class="text-xs text-slate-400 truncate">Portal Manajemen</p>
           </div>
-        </div>
-        <div class="mt-3 flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-800/70 px-2.5 py-1.5 rounded-lg">
-          <ShieldCheck class="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span class="truncate">{{ tenant.ppiuNumber }}</span>
         </div>
       </div>
 
-      <!-- Active Role Pill -->
-      <div v-if="user" class="px-4 py-3 border-b border-slate-800 bg-slate-800/40">
-        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Login Aktif</p>
-        <p class="text-sm font-semibold text-white truncate mt-0.5">{{ user.name }}</p>
-        <span
-          class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full font-medium"
-          :class="{
-            'bg-emerald-500/20 text-emerald-300': store.isAdmin,
-            'bg-sky-500/20 text-sky-300': store.isStaff,
-            'bg-amber-500/20 text-amber-300': store.isAgent
-          }"
-        >
-          {{ user.title }}
-        </span>
+      <!-- Active User -->
+      <div v-if="user" class="px-5 py-3 border-b border-slate-800">
+        <p class="text-sm font-semibold text-white truncate">{{ user.name }}</p>
+        <p class="text-xs text-slate-400 truncate">{{ user.title }}</p>
       </div>
 
       <!-- Navigation -->
@@ -205,26 +190,18 @@ function handleLogout() {
     <!-- Main Content -->
     <div class="flex-1 min-w-0 flex flex-col">
       <!-- Top Bar Desktop -->
-      <div class="no-print hidden lg:flex items-center justify-between bg-white border-b border-slate-200 px-6 py-3.5 sticky top-0 z-30">
-        <div>
-          <span class="text-xs font-medium text-slate-400">Tenant Aktif:</span>
-          <span class="ml-1.5 text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">
-            /{{ store.activeTenantSlug }}
-          </span>
-        </div>
-        <div class="flex items-center gap-3">
-          <span class="text-xs text-slate-500">
-            Data tersimpan lokal di browser (<code class="text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code>)
-          </span>
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
-            @click="handleResetDemo"
-          >
-            <RotateCcw class="w-3.5 h-3.5" />
-            <span>Reset Data Demo</span>
-          </button>
-        </div>
+      <div class="no-print hidden lg:flex items-center justify-between bg-white border-b border-slate-200 px-6 py-3 sticky top-0 z-30">
+        <p class="text-xs font-medium text-slate-500">
+          {{ tenant.name }} • <span class="text-slate-700 font-semibold">{{ user?.title }}</span>
+        </p>
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+          @click="handleResetDemo"
+        >
+          <RotateCcw class="w-3.5 h-3.5" />
+          <span>Reset Data Demo</span>
+        </button>
       </div>
 
       <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">

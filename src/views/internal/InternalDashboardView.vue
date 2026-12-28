@@ -100,22 +100,19 @@ const kloters = computed(() => store.kloterStats)
             <div
               v-for="k in kloters"
               :key="k.id"
-              class="p-4 rounded-xl border border-slate-200 bg-slate-50/70"
+              class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"
             >
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div>
-                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">{{ k.code }}</span>
-                  <h3 class="text-sm font-bold text-slate-900 mt-1">{{ k.name }}</h3>
-                </div>
+                <h3 class="text-sm font-bold text-slate-900">{{ k.name }}</h3>
                 <span
-                  class="text-xs font-bold px-2.5 py-1 rounded-full"
+                  class="text-xs font-semibold"
                   :class="{
-                    'bg-emerald-100 text-emerald-800': k.quotaStatus === 'Tersedia',
-                    'bg-amber-100 text-amber-800': k.quotaStatus === 'Hampir Penuh',
-                    'bg-rose-100 text-rose-800': k.quotaStatus === 'Penuh'
+                    'text-emerald-700': k.quotaStatus === 'Tersedia',
+                    'text-amber-700': k.quotaStatus === 'Hampir Penuh',
+                    'text-rose-700': k.quotaStatus === 'Penuh'
                   }"
                 >
-                  {{ k.quotaStatus }} ({{ k.remainingSeats }}/{{ k.totalQuota }} seat)
+                  {{ k.quotaStatus }} • Sisa {{ k.remainingSeats }}/{{ k.totalQuota }} seat
                 </span>
               </div>
               <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2">
@@ -125,8 +122,8 @@ const kloters = computed(() => store.kloterStats)
                 />
               </div>
               <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-                <span>Berangkat: <strong>{{ formatDateId(k.departureDate) }}</strong></span>
-                <span>Mulai dari: <strong class="text-slate-800">{{ formatRupiah(k.variants.Quad.price) }}</strong> (Quad)</span>
+                <span>Berangkat: <strong class="text-slate-700">{{ formatDateId(k.departureDate) }}</strong></span>
+                <span>Mulai <strong class="text-slate-800">{{ formatRupiah(k.variants.Quad.price) }}</strong> (Quad)</span>
               </div>
             </div>
           </div>

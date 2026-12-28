@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X, Phone, MessageCircle } from 'lucide-vue-next'
+import { Menu, X, Phone, MessageCircle, LogIn } from 'lucide-vue-next'
 import { useAgency } from '@/composables/useAgency'
 import { buildGeneralWhatsAppMessage } from '@/lib/whatsapp'
 
@@ -15,6 +15,7 @@ const navLinks = [
   { name: 'Tentang Kami', path: '/tentang' },
   { name: 'Layanan Ibadah', path: '/layanan' },
   { name: 'Paket Umroh & Haji', path: '/proyek' },
+  { name: 'Cek Status', path: '/cek-status' },
   { name: 'Kontak', path: '/kontak' },
 ]
 
@@ -114,12 +115,19 @@ const isActive = (path) => {
         </nav>
 
         <!-- Right Side CTA (Desktop) -->
-        <div class="hidden md:flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-2.5">
+          <RouterLink
+            :to="agencyLink('/sistem/login')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors duration-200"
+          >
+            <LogIn class="w-4 h-4 shrink-0 text-emerald-700" />
+            <span>Login</span>
+          </RouterLink>
           <a
             :href="whatsappUrl(buildGeneralWhatsAppMessage(agency.name))"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
           >
             <MessageCircle class="w-4 h-4 shrink-0" />
             <span>Konsultasi Gratis</span>
@@ -175,6 +183,15 @@ const isActive = (path) => {
         </div>
 
         <div class="pt-3 border-t border-slate-100 flex flex-col gap-3">
+          <RouterLink
+            :to="agencyLink('/sistem/login')"
+            @click="closeMobileMenu"
+            class="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-center transition-colors"
+          >
+            <LogIn class="w-4 h-4 shrink-0 text-emerald-700" />
+            <span>Login Portal Internal</span>
+          </RouterLink>
+
           <a
             :href="whatsappUrl(buildGeneralWhatsAppMessage(agency.name))"
             target="_blank"
